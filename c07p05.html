@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.5: DeQueue Using a Circular Array | Data Structures (Using ‘C’)</title>
+<meta name="description" content="Program 7.5 of Data Structures (Using ‘C’): DeQueue Using a Circular Array. C code, output, explanation and an in-browser Run button.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="36" height="36"><span><b>Data Structures (Using ‘C’)</b><small>Practical Companion</small></span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><button class="chbtn on" type="button" aria-expanded="false">Chapters <span aria-hidden="true">&#9662;</span></button><a href="setup.html">Setup</a></nav></div><div class="mega" id="mega" hidden><div class="wrap"><a href="ch01.html"><span class="sn">1</span><span>Data Structure – Basic Concepts and Notations<small>1 program</small></span></a><a href="ch02.html"><span class="sn">2</span><span>Analysis of Algorithms<small>3 programs</small></span></a><a href="ch03.html"><span class="sn">3</span><span>Arrays<small>8 programs</small></span></a><a href="ch04.html"><span class="sn">4</span><span>Linked Lists<small>6 programs</small></span></a><a href="ch05.html"><span class="sn">5</span><span>Doubly and Circular Linked Lists<small>6 programs</small></span></a><a href="ch06.html"><span class="sn">6</span><span>Stacks<small>11 programs</small></span></a><a href="ch07.html"><span class="sn">7</span><span>Queues<small>5 programs</small></span></a><a href="ch08.html"><span class="sn">8</span><span>Trees<small>5 programs</small></span></a><a href="ch09.html"><span class="sn">9</span><span>Searching Algorithms<small>4 programs</small></span></a><a href="ch10.html"><span class="sn">10</span><span>Sorting Algorithms<small>6 programs</small></span></a></div></div></header>
+<div class="wrap cols">
+<aside class="side" id="side" aria-label="Chapters"><p class="sh">Chapters</p><details><summary><span class="sn">1</span>Data Structure – Basic Concepts and Notations</summary><ul><li><a href="ch01.html">All programs of Chapter 1</a></li><li><a href="c01p01.html"><b>1.1</b> Mathematical Functions Used in Data Structures</a></li></ul></details><details><summary><span class="sn">2</span>Analysis of Algorithms</summary><ul><li><a href="ch02.html">All programs of Chapter 2</a></li><li><a href="c02p01.html"><b>2.1</b> Largest of N Numbers</a></li><li><a href="c02p02.html"><b>2.2</b> Counting the Operations of a Single Loop and a Nested Loop</a></li><li><a href="c02p03.html"><b>2.3</b> Sum of the First N Natural Numbers by a Loop and by the Formula</a></li></ul></details><details><summary><span class="sn">3</span>Arrays</summary><ul><li><a href="ch03.html">All programs of Chapter 3</a></li><li><a href="c03p01.html"><b>3.1</b> Declaration, Initialization and Access of a One-Dimensional Array</a></li><li><a href="c03p02.html"><b>3.2</b> Displaying a Two-Dimensional Array in Matrix Form</a></li><li><a href="c03p03.html"><b>3.3</b> Traversal of an Array</a></li><li><a href="c03p04.html"><b>3.4</b> Insertion in an Array</a></li><li><a href="c03p05.html"><b>3.5</b> Deletion from an Array</a></li><li><a href="c03p06.html"><b>3.6</b> Addition of Two Matrices</a></li><li><a href="c03p07.html"><b>3.7</b> Multiplication of Two Matrices</a></li><li><a href="c03p08.html"><b>3.8</b> Triplet Representation of a Sparse Matrix</a></li></ul></details><details><summary><span class="sn">4</span>Linked Lists</summary><ul><li><a href="ch04.html">All programs of Chapter 4</a></li><li><a href="c04p01.html"><b>4.1</b> Static Representation of a Linked List</a></li><li><a href="c04p02.html"><b>4.2</b> Creation and Traversal of a Singly Linked List</a></li><li><a href="c04p03.html"><b>4.3</b> Insertion in a Singly Linked List</a></li><li><a href="c04p04.html"><b>4.4</b> Deletion from a Singly Linked List</a></li><li><a href="c04p05.html"><b>4.5</b> Searching in a Singly Linked List</a></li><li><a href="c04p06.html"><b>4.6</b> Insertion and Searching in a Sorted Linked List</a></li></ul></details><details><summary><span class="sn">5</span>Doubly and Circular Linked Lists</summary><ul><li><a href="ch05.html">All programs of Chapter 5</a></li><li><a href="c05p01.html"><b>5.1</b> Creation and Traversal of a Doubly Linked List</a></li><li><a href="c05p02.html"><b>5.2</b> Insertion in a Doubly Linked List</a></li><li><a href="c05p03.html"><b>5.3</b> Deletion from a Doubly Linked List</a></li><li><a href="c05p04.html"><b>5.4</b> Creation and Traversal of a Circular Linked List</a></li><li><a href="c05p05.html"><b>5.5</b> Insertion in a Circular Linked List</a></li><li><a href="c05p06.html"><b>5.6</b> Deletion from a Circular Linked List</a></li></ul></details><details><summary><span class="sn">6</span>Stacks</summary><ul><li><a href="ch06.html">All programs of Chapter 6</a></li><li><a href="c06p01.html"><b>6.1</b> Stack Operations Using an Array</a></li><li><a href="c06p02.html"><b>6.2</b> Stack Operations Using a Linked List</a></li><li><a href="c06p03.html"><b>6.3</b> Reversal of a String Using a Stack</a></li><li><a href="c06p04.html"><b>6.4</b> Matching of Parentheses Using a Stack</a></li><li><a href="c06p05.html"><b>6.5</b> Conversion of an Infix Expression into Postfix Form</a></li><li><a href="c06p06.html"><b>6.6</b> Conversion of an Infix Expression into Prefix Form</a></li><li><a href="c06p07.html"><b>6.7</b> Evaluation of a Postfix Expression</a></li><li><a href="c06p08.html"><b>6.8</b> Factorial of a Number Using Recursion</a></li><li><a href="c06p09.html"><b>6.9</b> Fibonacci Series Using Recursion</a></li><li><a href="c06p10.html"><b>6.10</b> Tower of Hanoi Using Recursion</a></li><li><a href="c06p11.html"><b>6.11</b> Factorial of a Number Using an Explicit Stack</a></li></ul></details><details open><summary><span class="sn">7</span>Queues</summary><ul><li><a href="ch07.html">All programs of Chapter 7</a></li><li><a href="c07p01.html"><b>7.1</b> Queue Using an Array</a></li><li><a href="c07p02.html"><b>7.2</b> Queue Using a Linked List</a></li><li><a href="c07p03.html"><b>7.3</b> Circular Queue Using an Array</a></li><li><a href="c07p04.html"><b>7.4</b> Priority Queue Using a Sorted Linked List</a></li><li><a href="c07p05.html" class=on><b>7.5</b> DeQueue Using a Circular Array</a></li></ul></details><details><summary><span class="sn">8</span>Trees</summary><ul><li><a href="ch08.html">All programs of Chapter 8</a></li><li><a href="c08p01.html"><b>8.1</b> Recursive Traversal of a Binary Tree</a></li><li><a href="c08p02.html"><b>8.2</b> Iterative Traversal of a Binary Tree</a></li><li><a href="c08p03.html"><b>8.3</b> Creation of a Binary Search Tree</a></li><li><a href="c08p04.html"><b>8.4</b> Searching in a Binary Search Tree</a></li><li><a href="c08p05.html"><b>8.5</b> Deletion of Nodes from a Binary Search Tree</a></li></ul></details><details><summary><span class="sn">9</span>Searching Algorithms</summary><ul><li><a href="ch09.html">All programs of Chapter 9</a></li><li><a href="c09p01.html"><b>9.1</b> Sequential Search in an Array</a></li><li><a href="c09p02.html"><b>9.2</b> Iterative Binary Search in a Sorted Array</a></li><li><a href="c09p03.html"><b>9.3</b> Recursive Binary Search in a Sorted Array</a></li><li><a href="c09p04.html"><b>9.4</b> Comparisons Made by Sequential Search and Binary Search</a></li></ul></details><details><summary><span class="sn">10</span>Sorting Algorithms</summary><ul><li><a href="ch10.html">All programs of Chapter 10</a></li><li><a href="c10p01.html"><b>10.1</b> Selection Sort</a></li><li><a href="c10p02.html"><b>10.2</b> Insertion Sort</a></li><li><a href="c10p03.html"><b>10.3</b> Bubble Sort with a Swap Flag</a></li><li><a href="c10p04.html"><b>10.4</b> Quick Sort</a></li><li><a href="c10p05.html"><b>10.5</b> Merge Sort</a></li><li><a href="c10p06.html"><b>10.6</b> Heap Sort</a></li></ul></details></aside>
+<main id="main">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.5</p>
+<p class="kicker">Chapter 7 &middot; Program 5 of 5</p>
+<h1><span class="num">Program 7.5</span> DeQueue Using a Circular Array</h1>
+<p class="sec">Section 7.9.2 of the textbook: Operations on a DeQueue</p>
+<section><h2>About this program</h2><p>Elements are inserted at both ends of a DeQueue of five cells and are then deleted from both ends, in the order followed in Table 7.9.</p><p>It implements Algorithm 7.9 (Insertion at the Rear of a DeQueue), Algorithm 7.10 (Insertion at the Front of a DeQueue), Algorithm 7.11 (Deletion from the Front of a DeQueue) and Algorithm 7.12 (Deletion from the Rear of a DeQueue) of the textbook.</p></section>
+<section><h2>Program</h2>
+<div class="code"><div class="codehead"><span class="fname">double_ended_queue.c <small>107 lines</small></span><span class="acts"><button class="btn" type="button" data-act="copy">Copy Code</button><a class="btn" href="code/c07p05_double_ended_queue.c" download="double_ended_queue.c">Download</a><button class="btn run" type="button" data-act="goto-run">&#9654; Run Program</button></span></div>
+<pre class="hl" tabindex="0" aria-label="Source code of double_ended_queue.c"><code><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span class="ln"><span class="cp">#define MAX 5</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">isFull</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">rear</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">front</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">front</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">insertRear</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isFull</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue Overflow: cannot insert %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">rear</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MAX</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dq</span><span class="p">[</span><span class="n">rear</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Inserted %d at rear, index %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">rear</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">insertFront</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isFull</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue Overflow: cannot insert %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">front</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">front</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">dq</span><span class="p">[</span><span class="n">front</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Inserted %d at front, index %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">front</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">deleteFront</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue Underflow</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Deleted %d from front, index %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="n">front</span><span class="p">],</span><span class="w"> </span><span class="n">front</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">front</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">rear</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">front</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MAX</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">deleteRear</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue Underflow</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Deleted %d from rear, index %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="n">rear</span><span class="p">],</span><span class="w"> </span><span class="n">rear</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">front</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">rear</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rear</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rear</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue is empty</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"DeQueue:"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">front</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">rear</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">" %d"</span><span class="p">,</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MAX</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">" %d"</span><span class="p">,</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="n">rear</span><span class="p">]);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"   (front = %d, rear = %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">front</span><span class="p">,</span><span class="w"> </span><span class="n">rear</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertRear</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertRear</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertRear</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertFront</span><span class="p">(</span><span class="mi">40</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertFront</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertRear</span><span class="p">(</span><span class="mi">60</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">deleteRear</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">deleteFront</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">deleteFront</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre></div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p05.png" width="660" height="400" alt="Screenshot of double_ended_queue.c compiled and run in a terminal; the same output is given as text below" loading="lazy"><figcaption>Program 7.5 compiled with GCC 13.3 and run. The output is the same as in the textbook.</figcaption></figure>
+<details class="txt"><summary>Show the output as text</summary><pre id="expected">Inserted 10 at rear, index 0
+Inserted 20 at rear, index 1
+Inserted 30 at rear, index 2
+DeQueue: 10 20 30   (front = 0, rear = 2)
+Inserted 40 at front, index 4
+Inserted 50 at front, index 3
+DeQueue: 50 40 10 20 30   (front = 3, rear = 2)
+DeQueue Overflow: cannot insert 60
+Deleted 30 from rear, index 2
+Deleted 50 from front, index 3
+DeQueue: 40 10 20   (front = 4, rear = 1)
+Deleted 40 from front, index 4
+DeQueue: 10 20   (front = 0, rear = 1)
+</pre></details></section>
+<section><h2>How the program works</h2><p>The functions <code class="nb">isFull()</code> and <code class="nb">isEmpty()</code> give 1 when their conditions are true and 0 otherwise. The three calls of <code class="nb">insertRear()</code> store 10, 20 and 30 at the indexes 0, 1 and 2, as in a circular queue. The statement <code class="nb">insertFront(40);</code> finds <code class="nb">front</code> equal to 0, so <code class="nb">front</code> becomes <code class="nb">MAX - 1</code>, which is 4, and 40 is stored at index 4. The statement <code class="nb">insertFront(50);</code> decreases <code class="nb">front</code> to 3 and stores 50 there. The <code class="nb">display()</code> function starts from index 3 and moves round the array, so it prints 50 40 10 20 30.</p><p>The statement <code class="nb">insertRear(60);</code> is refused, because <code class="nb">isFull()</code> finds <code class="nb">(2 + 1) % 5</code> equal to 3, which is the value of <code class="nb">front</code>. The <code class="nb">deleteRear()</code> function removes 30 from index 2 and decreases <code class="nb">rear</code> to 1, and <code class="nb">deleteFront()</code> removes 50 from index 3 and moves <code class="nb">front</code> to 4, so the DeQueue becomes 40 10 20. The last call of <code class="nb">deleteFront()</code> removes 40 from index 4 and changes <code class="nb">front</code> to <code class="nb">(4 + 1) % 5</code>, which is 0, so 10 and 20 remain at the indexes 0 and 1.</p></section>
+<section><h2>Time and memory</h2><div class="facts"><div><small>Time</small><b>O(1)</b></div><div><small>Extra memory</small><b>O(1)</b></div><p>For the four operations; display takes O(n) time.</p></div></section>
+<section class="runner" id="run"><h2>Run it yourself</h2>
+<p class="muted">Change the program if you like and press <b>Run</b>. A C compiler works inside this page, so nothing has to be installed.</p>
+<div class="ed"><div class="gut" aria-hidden="true"></div><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Program to run">#include &lt;stdio.h&gt;
+#define MAX 5
+
+int dq[MAX];
+int front = -1;
+int rear = -1;
+
+int isFull() {
+    return (rear + 1) % MAX == front;
+}
+
+int isEmpty() {
+    return front == -1;
+}
+
+void insertRear(int item) {
+    if (isFull()) {
+        printf("DeQueue Overflow: cannot insert %d\n", item);
+        return;
+    }
+    if (isEmpty()) {
+        front = 0;
+    }
+    rear = (rear + 1) % MAX;
+    dq[rear] = item;
+    printf("Inserted %d at rear, index %d\n", item, rear);
+}
+
+void insertFront(int item) {
+    if (isFull()) {
+        printf("DeQueue Overflow: cannot insert %d\n", item);
+        return;
+    }
+    if (isEmpty()) {
+        front = 0;
+        rear = 0;
+    } else if (front == 0) {
+        front = MAX - 1;
+    } else {
+        front = front - 1;
+    }
+    dq[front] = item;
+    printf("Inserted %d at front, index %d\n", item, front);
+}
+
+void deleteFront() {
+    if (isEmpty()) {
+        printf("DeQueue Underflow\n");
+        return;
+    }
+    printf("Deleted %d from front, index %d\n", dq[front], front);
+    if (front == rear) {
+        front = -1;
+        rear = -1;
+    } else {
+        front = (front + 1) % MAX;
+    }
+}
+
+void deleteRear() {
+    if (isEmpty()) {
+        printf("DeQueue Underflow\n");
+        return;
+    }
+    printf("Deleted %d from rear, index %d\n", dq[rear], rear);
+    if (front == rear) {
+        front = -1;
+        rear = -1;
+    } else if (rear == 0) {
+        rear = MAX - 1;
+    } else {
+        rear = rear - 1;
+    }
+}
+
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf("DeQueue is empty\n");
+        return;
+    }
+    printf("DeQueue:");
+    i = front;
+    while (i != rear) {
+        printf(" %d", dq[i]);
+        i = (i + 1) % MAX;
+    }
+    printf(" %d", dq[rear]);
+    printf("   (front = %d, rear = %d)\n", front, rear);
+}
+
+int main() {
+    insertRear(10);
+    insertRear(20);
+    insertRear(30);
+    display();
+    insertFront(40);
+    insertFront(50);
+    display();
+    insertRear(60);
+    deleteRear();
+    deleteFront();
+    display();
+    deleteFront();
+    display();
+    return 0;
+}
+</textarea></div>
+<details class="stdin"><summary>Input for the program (only when it uses scanf)</summary><textarea id="stdin" rows="2" spellcheck="false" aria-label="Input for the program" placeholder="Type the values here before pressing Run, e.g. 5 10 20"></textarea></details>
+<div class="runbar"><button class="btn run" type="button" data-act="exec">&#9654; Run</button><button class="btn" type="button" data-act="stop" hidden>Stop</button><button class="btn" type="button" data-act="reset">Reset code</button><span class="status" role="status"></span></div>
+<pre class="out" id="out" hidden tabindex="0" aria-label="Output of your program"></pre>
+<p class="verdict" id="verdict" hidden></p>
+<h3>Try these changes</h3><ol class="tries"><li><p>Insert 40 at the rear instead of the front.</p><p class="see">You should see: <code class="exp">Inserted 40 at rear, index 3</code></p><button class="btn small" type="button" data-try="0">Load and run this change</button></li><li><p>Increase the size to 6, so that 60 is accepted.</p><p class="see">You should see: <code class="exp">Inserted 60 at rear, index 3</code></p><button class="btn small" type="button" data-try="1">Load and run this change</button></li></ol>
+<script type="application/json" id="tries">[{"p": [["insertFront(40)", "insertRear(40)"]], "x": "Inserted 40 at rear, index 3"}, {"p": [["#define MAX 5", "#define MAX 6"]], "x": "Inserted 60 at rear, index 3"}]</script></section>
+<section><h2>Common mistakes</h2><dl class="mist"><dt>Writing <code class="nb">front = front - 1;</code> when <code class="nb">front</code> is 0</dt><dd><code class="nb">front</code> becomes −1, which marks an empty DeQueue. It must move round to <code class="nb">MAX - 1</code>.</dd><dt>Changing only one index for the last element</dt><dd>When <code class="nb">front == rear</code>, both must become −1 after the deletion.</dd></dl></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>What is a DeQueue?</summary><p>A double ended queue, in which elements are inserted and deleted at both ends.</p></details><details class="qa"><summary>How can a DeQueue work as a stack?</summary><p>By inserting and deleting at the same end.</p></details><details class="qa"><summary>Where is an element stored when <code class="nb">front</code> is 0 and an item is inserted at the front?</summary><p>At the last index, <code class="nb">MAX - 1</code>, because the array is used in a circle.</p></details></section>
+
+<section><h2>Running it on your computer</h2><p>Download the file, or paste the code into a new file named <code>double_ended_queue.c</code>. Open a terminal in the same folder and type:</p>
+<pre class="cmd">gcc double_ended_queue.c -o double_ended_queue
+./double_ended_queue</pre><p class="muted">In the Windows Command Prompt, type <code>double_ended_queue</code> in the second line instead of <code>./double_ended_queue</code>. See <a href="setup.html">Setup</a> to install a compiler.</p></section>
+<p class="muted small">The numbers of sections, tables, figures and algorithms on this page are those of the textbook.</p>
+<nav class="prevnext" aria-label="Previous and next program"><a class="pn" href="c07p04.html"><small>&larr; Program 7.4</small>Priority Queue Using a Sorted Linked List</a><a class="pn next" href="c08p01.html"><small>Program 8.1 &rarr;</small>Recursive Traversal of a Binary Tree</a></nav>
+</main>
+</div>
+<footer><div class="wrap">Companion website to the textbook <i>Data Structures (Using ‘C’)</i> by Dr. Puneet Kumar.</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

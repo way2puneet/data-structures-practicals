@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.6: Conversion of an Infix Expression into Prefix Form | Data Structures (Using ‘C’)</title>
+<meta name="description" content="Program 6.6 of Data Structures (Using ‘C’): Conversion of an Infix Expression into Prefix Form. C code, output, explanation and an in-browser Run button.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="36" height="36"><span><b>Data Structures (Using ‘C’)</b><small>Practical Companion</small></span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><button class="chbtn on" type="button" aria-expanded="false">Chapters <span aria-hidden="true">&#9662;</span></button><a href="setup.html">Setup</a></nav></div><div class="mega" id="mega" hidden><div class="wrap"><a href="ch01.html"><span class="sn">1</span><span>Data Structure – Basic Concepts and Notations<small>1 program</small></span></a><a href="ch02.html"><span class="sn">2</span><span>Analysis of Algorithms<small>3 programs</small></span></a><a href="ch03.html"><span class="sn">3</span><span>Arrays<small>8 programs</small></span></a><a href="ch04.html"><span class="sn">4</span><span>Linked Lists<small>6 programs</small></span></a><a href="ch05.html"><span class="sn">5</span><span>Doubly and Circular Linked Lists<small>6 programs</small></span></a><a href="ch06.html"><span class="sn">6</span><span>Stacks<small>11 programs</small></span></a><a href="ch07.html"><span class="sn">7</span><span>Queues<small>5 programs</small></span></a><a href="ch08.html"><span class="sn">8</span><span>Trees<small>5 programs</small></span></a><a href="ch09.html"><span class="sn">9</span><span>Searching Algorithms<small>4 programs</small></span></a><a href="ch10.html"><span class="sn">10</span><span>Sorting Algorithms<small>6 programs</small></span></a></div></div></header>
+<div class="wrap cols">
+<aside class="side" id="side" aria-label="Chapters"><p class="sh">Chapters</p><details><summary><span class="sn">1</span>Data Structure – Basic Concepts and Notations</summary><ul><li><a href="ch01.html">All programs of Chapter 1</a></li><li><a href="c01p01.html"><b>1.1</b> Mathematical Functions Used in Data Structures</a></li></ul></details><details><summary><span class="sn">2</span>Analysis of Algorithms</summary><ul><li><a href="ch02.html">All programs of Chapter 2</a></li><li><a href="c02p01.html"><b>2.1</b> Largest of N Numbers</a></li><li><a href="c02p02.html"><b>2.2</b> Counting the Operations of a Single Loop and a Nested Loop</a></li><li><a href="c02p03.html"><b>2.3</b> Sum of the First N Natural Numbers by a Loop and by the Formula</a></li></ul></details><details><summary><span class="sn">3</span>Arrays</summary><ul><li><a href="ch03.html">All programs of Chapter 3</a></li><li><a href="c03p01.html"><b>3.1</b> Declaration, Initialization and Access of a One-Dimensional Array</a></li><li><a href="c03p02.html"><b>3.2</b> Displaying a Two-Dimensional Array in Matrix Form</a></li><li><a href="c03p03.html"><b>3.3</b> Traversal of an Array</a></li><li><a href="c03p04.html"><b>3.4</b> Insertion in an Array</a></li><li><a href="c03p05.html"><b>3.5</b> Deletion from an Array</a></li><li><a href="c03p06.html"><b>3.6</b> Addition of Two Matrices</a></li><li><a href="c03p07.html"><b>3.7</b> Multiplication of Two Matrices</a></li><li><a href="c03p08.html"><b>3.8</b> Triplet Representation of a Sparse Matrix</a></li></ul></details><details><summary><span class="sn">4</span>Linked Lists</summary><ul><li><a href="ch04.html">All programs of Chapter 4</a></li><li><a href="c04p01.html"><b>4.1</b> Static Representation of a Linked List</a></li><li><a href="c04p02.html"><b>4.2</b> Creation and Traversal of a Singly Linked List</a></li><li><a href="c04p03.html"><b>4.3</b> Insertion in a Singly Linked List</a></li><li><a href="c04p04.html"><b>4.4</b> Deletion from a Singly Linked List</a></li><li><a href="c04p05.html"><b>4.5</b> Searching in a Singly Linked List</a></li><li><a href="c04p06.html"><b>4.6</b> Insertion and Searching in a Sorted Linked List</a></li></ul></details><details><summary><span class="sn">5</span>Doubly and Circular Linked Lists</summary><ul><li><a href="ch05.html">All programs of Chapter 5</a></li><li><a href="c05p01.html"><b>5.1</b> Creation and Traversal of a Doubly Linked List</a></li><li><a href="c05p02.html"><b>5.2</b> Insertion in a Doubly Linked List</a></li><li><a href="c05p03.html"><b>5.3</b> Deletion from a Doubly Linked List</a></li><li><a href="c05p04.html"><b>5.4</b> Creation and Traversal of a Circular Linked List</a></li><li><a href="c05p05.html"><b>5.5</b> Insertion in a Circular Linked List</a></li><li><a href="c05p06.html"><b>5.6</b> Deletion from a Circular Linked List</a></li></ul></details><details open><summary><span class="sn">6</span>Stacks</summary><ul><li><a href="ch06.html">All programs of Chapter 6</a></li><li><a href="c06p01.html"><b>6.1</b> Stack Operations Using an Array</a></li><li><a href="c06p02.html"><b>6.2</b> Stack Operations Using a Linked List</a></li><li><a href="c06p03.html"><b>6.3</b> Reversal of a String Using a Stack</a></li><li><a href="c06p04.html"><b>6.4</b> Matching of Parentheses Using a Stack</a></li><li><a href="c06p05.html"><b>6.5</b> Conversion of an Infix Expression into Postfix Form</a></li><li><a href="c06p06.html" class=on><b>6.6</b> Conversion of an Infix Expression into Prefix Form</a></li><li><a href="c06p07.html"><b>6.7</b> Evaluation of a Postfix Expression</a></li><li><a href="c06p08.html"><b>6.8</b> Factorial of a Number Using Recursion</a></li><li><a href="c06p09.html"><b>6.9</b> Fibonacci Series Using Recursion</a></li><li><a href="c06p10.html"><b>6.10</b> Tower of Hanoi Using Recursion</a></li><li><a href="c06p11.html"><b>6.11</b> Factorial of a Number Using an Explicit Stack</a></li></ul></details><details><summary><span class="sn">7</span>Queues</summary><ul><li><a href="ch07.html">All programs of Chapter 7</a></li><li><a href="c07p01.html"><b>7.1</b> Queue Using an Array</a></li><li><a href="c07p02.html"><b>7.2</b> Queue Using a Linked List</a></li><li><a href="c07p03.html"><b>7.3</b> Circular Queue Using an Array</a></li><li><a href="c07p04.html"><b>7.4</b> Priority Queue Using a Sorted Linked List</a></li><li><a href="c07p05.html"><b>7.5</b> DeQueue Using a Circular Array</a></li></ul></details><details><summary><span class="sn">8</span>Trees</summary><ul><li><a href="ch08.html">All programs of Chapter 8</a></li><li><a href="c08p01.html"><b>8.1</b> Recursive Traversal of a Binary Tree</a></li><li><a href="c08p02.html"><b>8.2</b> Iterative Traversal of a Binary Tree</a></li><li><a href="c08p03.html"><b>8.3</b> Creation of a Binary Search Tree</a></li><li><a href="c08p04.html"><b>8.4</b> Searching in a Binary Search Tree</a></li><li><a href="c08p05.html"><b>8.5</b> Deletion of Nodes from a Binary Search Tree</a></li></ul></details><details><summary><span class="sn">9</span>Searching Algorithms</summary><ul><li><a href="ch09.html">All programs of Chapter 9</a></li><li><a href="c09p01.html"><b>9.1</b> Sequential Search in an Array</a></li><li><a href="c09p02.html"><b>9.2</b> Iterative Binary Search in a Sorted Array</a></li><li><a href="c09p03.html"><b>9.3</b> Recursive Binary Search in a Sorted Array</a></li><li><a href="c09p04.html"><b>9.4</b> Comparisons Made by Sequential Search and Binary Search</a></li></ul></details><details><summary><span class="sn">10</span>Sorting Algorithms</summary><ul><li><a href="ch10.html">All programs of Chapter 10</a></li><li><a href="c10p01.html"><b>10.1</b> Selection Sort</a></li><li><a href="c10p02.html"><b>10.2</b> Insertion Sort</a></li><li><a href="c10p03.html"><b>10.3</b> Bubble Sort with a Swap Flag</a></li><li><a href="c10p04.html"><b>10.4</b> Quick Sort</a></li><li><a href="c10p05.html"><b>10.5</b> Merge Sort</a></li><li><a href="c10p06.html"><b>10.6</b> Heap Sort</a></li></ul></details></aside>
+<main id="main">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.6</p>
+<p class="kicker">Chapter 6 &middot; Program 6 of 11</p>
+<h1><span class="num">Program 6.6</span> Conversion of an Infix Expression into Prefix Form</h1>
+<p class="sec">Section 6.11 of the textbook: Conversion from Infix to Prefix Expression</p>
+<section><h2>About this program</h2><p>The reverse-scan method of Algorithm 6.10 is applied to four infix expressions, and the result of each stage is printed.</p><p>It implements Algorithm 6.10 (Convert an Infix Expression into a Prefix Expression) of the textbook.</p></section>
+<section><h2>Program</h2>
+<div class="code"><div class="codehead"><span class="fname">infix_to_prefix.c <small>107 lines</small></span><span class="acts"><button class="btn" type="button" data-act="copy">Copy Code</button><a class="btn" href="code/c06p06_infix_to_prefix.c" download="infix_to_prefix.c">Download</a><button class="btn run" type="button" data-act="goto-run">&#9654; Run Program</button></span></div>
+<pre class="hl" tabindex="0" aria-label="Source code of infix_to_prefix.c"><code><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+</span><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ctype.h&gt;</span>
+</span><span class="ln"><span class="cp">#define MAX 50</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">char</span><span class="w"> </span><span class="n">stack</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">stack</span><span class="p">[</span><span class="n">top</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">char</span><span class="w"> </span><span class="nf">pop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="p">[</span><span class="n">top</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">precedence</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">op</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'^'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'*'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'/'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'+'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'-'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                      </span><span class="cm">/* left parenthesis */</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* reverse the string and interchange ( and ) */</span>
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">];</span>
+</span><span class="ln"><span class="w">        </span><span class="n">s</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'('</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">')'</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">')'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'('</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* postfix form of the reversed expression */</span>
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">toPostfix</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">r</span><span class="p">[],</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">p</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isalpha</span><span class="p">(</span><span class="n">ch</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'('</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">push</span><span class="p">(</span><span class="n">ch</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">')'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">stack</span><span class="p">[</span><span class="n">top</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'('</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="n">pop</span><span class="p">();</span><span class="w">                 </span><span class="cm">/* remove the left parenthesis */</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precedence</span><span class="p">(</span><span class="n">stack</span><span class="p">[</span><span class="n">top</span><span class="p">]);</span>
+</span><span class="ln"><span class="w">                </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precedence</span><span class="p">(</span><span class="n">ch</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p1</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">p1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'^'</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop</span><span class="p">();</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="n">push</span><span class="p">(</span><span class="n">ch</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">infix</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="n">strcpy</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">infix</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">reverse</span><span class="p">(</span><span class="n">r</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">toPostfix</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Infix: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">infix</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"    Reversed infix     : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"    Postfix of reversed: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">reverse</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"    Prefix             : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">convert</span><span class="p">(</span><span class="s">"A+B*C-D"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">convert</span><span class="p">(</span><span class="s">"(A+B)*(C-D)/E"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">convert</span><span class="p">(</span><span class="s">"A*B^C^D+E"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">convert</span><span class="p">(</span><span class="s">"A-B+C"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre></div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p06.png" width="660" height="468" alt="Screenshot of infix_to_prefix.c compiled and run in a terminal; the same output is given as text below" loading="lazy"><figcaption>Program 6.6 compiled with GCC 13.3 and run. The output is the same as in the textbook.</figcaption></figure>
+<details class="txt"><summary>Show the output as text</summary><pre id="expected">Infix: A+B*C-D
+    Reversed infix     : D-C*B+A
+    Postfix of reversed: DCB*A+-
+    Prefix             : -+A*BCD
+Infix: (A+B)*(C-D)/E
+    Reversed infix     : E/(D-C)*(B+A)
+    Postfix of reversed: EDC-BA+*/
+    Prefix             : /*+AB-CDE
+Infix: A*B^C^D+E
+    Reversed infix     : E+D^C^B*A
+    Postfix of reversed: EDC^B^A*+
+    Prefix             : +*A^B^CDE
+Infix: A-B+C
+    Reversed infix     : C+B-A
+    Postfix of reversed: CBA-+
+    Prefix             : +-ABC
+</pre></details></section>
+<section><h2>How the program works</h2><p>The <code class="nb">convert()</code> function copies the infix string into <code class="nb">r</code> and calls <code class="nb">reverse()</code>, which reverses the string and interchanges the two kinds of parentheses. This gives the second line of each group. The <code class="nb">toPostfix()</code> function then converts <code class="nb">r</code> into postfix form, popping an operator of equal precedence only when the scanned operator is <code class="nb">^</code>, and the third line is printed. A second call of <code class="nb">reverse()</code> turns this postfix string around and gives the prefix expression of the fourth line.</p><p>For the first three expressions, the lines <code class="nb">DCB*A+-</code>, <code class="nb">EDC-BA+*/</code> and <code class="nb">EDC^B^A*+</code> are the postfix forms of the reversed expressions worked out above, written without spaces. The fourth group shows <code class="nb">+-ABC</code> for <code class="nb">A-B+C</code>, as worked out in the example that precedes Algorithm 6.10.</p></section>
+<section><h2>Time and memory</h2><div class="facts"><div><small>Time</small><b>O(n)</b></div><div><small>Extra memory</small><b>O(n)</b></div><p>For an expression of n symbols.</p></div></section>
+<section class="runner" id="run"><h2>Run it yourself</h2>
+<p class="muted">Change the program if you like and press <b>Run</b>. A C compiler works inside this page, so nothing has to be installed.</p>
+<div class="ed"><div class="gut" aria-hidden="true"></div><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Program to run">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+#define MAX 50
+
+char stack[MAX];
+int top = -1;
+
+void push(char item) {
+    top = top + 1;
+    stack[top] = item;
+}
+
+char pop() {
+    char item = stack[top];
+    top = top - 1;
+    return item;
+}
+
+int precedence(char op) {
+    if (op == '^') {
+        return 3;
+    }
+    if (op == '*' || op == '/') {
+        return 2;
+    }
+    if (op == '+' || op == '-') {
+        return 1;
+    }
+    return 0;                      /* left parenthesis */
+}
+
+/* reverse the string and interchange ( and ) */
+void reverse(char s[]) {
+    int i;
+    int n = strlen(s);
+    char temp;
+    for (i = 0; i &lt; n / 2; i++) {
+        temp = s[i];
+        s[i] = s[n - 1 - i];
+        s[n - 1 - i] = temp;
+    }
+    for (i = 0; i &lt; n; i++) {
+        if (s[i] == '(') {
+            s[i] = ')';
+        } else if (s[i] == ')') {
+            s[i] = '(';
+        }
+    }
+}
+
+/* postfix form of the reversed expression */
+void toPostfix(char r[], char p[]) {
+    int i, j = 0;
+    int p1, p2;
+    char ch;
+    top = -1;
+    for (i = 0; r[i] != '\0'; i++) {
+        ch = r[i];
+        if (isalpha(ch)) {
+            p[j++] = ch;
+        } else if (ch == '(') {
+            push(ch);
+        } else if (ch == ')') {
+            while (stack[top] != '(') {
+                p[j++] = pop();
+            }
+            pop();                 /* remove the left parenthesis */
+        } else {
+            while (top != -1) {
+                p1 = precedence(stack[top]);
+                p2 = precedence(ch);
+                if (p1 &gt; p2 || (p1 == p2 &amp;&amp; ch == '^')) {
+                    p[j++] = pop();
+                } else {
+                    break;
+                }
+            }
+            push(ch);
+        }
+    }
+    while (top != -1) {
+        p[j++] = pop();
+    }
+    p[j] = '\0';
+}
+
+void convert(char infix[]) {
+    char r[MAX];
+    char p[MAX];
+    strcpy(r, infix);
+    reverse(r);
+    toPostfix(r, p);
+    printf("Infix: %s\n", infix);
+    printf("    Reversed infix     : %s\n", r);
+    printf("    Postfix of reversed: %s\n", p);
+    reverse(p);
+    printf("    Prefix             : %s\n", p);
+}
+
+int main() {
+    convert("A+B*C-D");
+    convert("(A+B)*(C-D)/E");
+    convert("A*B^C^D+E");
+    convert("A-B+C");
+    return 0;
+}
+</textarea></div>
+<details class="stdin"><summary>Input for the program (only when it uses scanf)</summary><textarea id="stdin" rows="2" spellcheck="false" aria-label="Input for the program" placeholder="Type the values here before pressing Run, e.g. 5 10 20"></textarea></details>
+<div class="runbar"><button class="btn run" type="button" data-act="exec">&#9654; Run</button><button class="btn" type="button" data-act="stop" hidden>Stop</button><button class="btn" type="button" data-act="reset">Reset code</button><span class="status" role="status"></span></div>
+<pre class="out" id="out" hidden tabindex="0" aria-label="Output of your program"></pre>
+<p class="verdict" id="verdict" hidden></p>
+<h3>Try these changes</h3><ol class="tries"><li><p>Convert <code class="nb">A*(B+C)</code>.</p><p class="see">You should see: <code class="exp">Prefix             : *A+BC</code></p><button class="btn small" type="button" data-try="0">Load and run this change</button></li><li><p>Convert <code class="nb">A+B-C</code>.</p><p class="see">You should see: <code class="exp">Prefix             : -+ABC</code></p><button class="btn small" type="button" data-try="1">Load and run this change</button></li></ol>
+<script type="application/json" id="tries">[{"p": [["convert(\"A-B+C\")", "convert(\"A*(B+C)\")"]], "x": "    Prefix             : *A+BC"}, {"p": [["convert(\"A-B+C\")", "convert(\"A+B-C\")"]], "x": "    Prefix             : -+ABC"}]</script></section>
+<section><h2>Common mistakes</h2><dl class="mist"><dt>Not interchanging the parentheses after the reversal</dt><dd>The reversed string would begin with <code class="nb">)</code>, and the conversion would search the stack for a <code class="nb">(</code> that is not there.</dd><dt>Using the same popping rule as in the postfix program</dt><dd>For equal precedence, only <code class="nb">^</code> is popped here. With the postfix rule, A-B+C would give the wrong prefix form.</dd></dl></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>What are the main steps of this method?</summary><p>Reverse the infix string and interchange the parentheses, convert it into postfix form with the changed rule, and reverse the result.</p></details><details class="qa"><summary>What is prefix notation?</summary><p>The notation in which an operator is written before its operands, as in +AB.</p></details><details class="qa"><summary>In which direction is a prefix expression scanned for evaluation?</summary><p>From right to left.</p></details></section>
+
+<section><h2>Running it on your computer</h2><p>Download the file, or paste the code into a new file named <code>infix_to_prefix.c</code>. Open a terminal in the same folder and type:</p>
+<pre class="cmd">gcc infix_to_prefix.c -o infix_to_prefix
+./infix_to_prefix</pre><p class="muted">In the Windows Command Prompt, type <code>infix_to_prefix</code> in the second line instead of <code>./infix_to_prefix</code>. See <a href="setup.html">Setup</a> to install a compiler.</p></section>
+<p class="muted small">The numbers of sections, tables, figures and algorithms on this page are those of the textbook.</p>
+<nav class="prevnext" aria-label="Previous and next program"><a class="pn" href="c06p05.html"><small>&larr; Program 6.5</small>Conversion of an Infix Expression into Postfix Form</a><a class="pn next" href="c06p07.html"><small>Program 6.7 &rarr;</small>Evaluation of a Postfix Expression</a></nav>
+</main>
+</div>
+<footer><div class="wrap">Companion website to the textbook <i>Data Structures (Using ‘C’)</i> by Dr. Puneet Kumar.</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

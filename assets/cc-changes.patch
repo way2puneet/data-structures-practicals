@@ -1,0 +1,483 @@
+diff --git a/libsrc/stdio/vfprintf.c b/libsrc/stdio/vfprintf.c
+index e40bbea..db3fdb9 100644
+--- a/libsrc/stdio/vfprintf.c
++++ b/libsrc/stdio/vfprintf.c
+@@ -10,10 +10,7 @@
+ 
+ #include "_file.h"  // _fputc
+ 
+-#define PRINTF_BUFSIZ  (32)
+ #define MIN(a, b)  ((a) < (b) ? (a) : (b))
+-#define SIGN(p)  ((p) ? '+' : '-')
+-#define STATIC_ASSERT(cond)  char __dummy[(cond) ? 0 : -1]; (void)__dummy
+ 
+ static const char kHexDigits[] = "0123456789abcdef";
+ static const char kUpperHexDigits[] = "0123456789ABCDEF";
+@@ -38,25 +35,6 @@ static void putpadding(FILE *fp, int m, char padding) {
+   } while (m > 0);
+ }
+ 
+-static int snprintullong(FILE *fp, unsigned long long x, int base, const char *digits, int order,
+-                         int padding) {
+-  char buf[32];
+-  STATIC_ASSERT(sizeof(buf) >= (sizeof(long long) * CHAR_BIT + 2) / 3);
+-  unsigned int i = 0, o = 0;
+-
+-  do {
+-    buf[sizeof(buf) - (++i)] = digits[x % base];
+-    x /= base;
+-  } while (x != 0);
+-
+-  if (i < (unsigned int)order) {
+-    unsigned int d = (unsigned int)order - i;
+-    putpadding(fp, d, padding);
+-    o += d;
+-  }
+-  return o + fwrite(&buf[sizeof(buf) - i], 1, i, fp);
+-}
+-
+ static char *snprintullong2(char *bufend, unsigned long long x, int base, const char *digits) {
+   char *p = bufend;
+   *(--p) = '\0';
+@@ -67,38 +45,36 @@ static char *snprintullong2(char *bufend, unsigned long long x, int base, const
+   return p;
+ }
+ 
+-static int snprintstr(FILE *fp, const char *s, int order, int suborder, bool leftalign,
+-                      char padding) {
+-  size_t len = strlen(s);
+-  if (suborder > 0)
+-    len = MIN(len, (unsigned int)suborder);
+-  if (order <= 0 || len >= (unsigned int)order) {
+-    putnstr(fp, len, s);
+-    return len;
+-  } else {
+-    if (leftalign) {
+-      putnstr(fp, len, s);
+-      putpadding(fp, order - len, padding);
+-    } else {
+-      putpadding(fp, order - len, padding);
+-      putnstr(fp, len, s);
+-    }
+-    return order;
+-  }
++// Writes [spaces][prefix][zeros][body][spaces] for every integer, string and character conversion.
++static int put_padded(FILE *fp, const char *prefix, const char *body, int len, int zeros, int width,
++                      bool leftalign) {
++  int plen = strlen(prefix);
++  int total = plen + zeros + len;
++  int pad = width > total ? width - total : 0;
++  if (!leftalign)
++    putpadding(fp, pad, ' ');
++  fwrite(prefix, 1, plen, fp);
++  putpadding(fp, zeros, '0');
++  if (len > 0)
++    fwrite(body, 1, len, fp);
++  if (leftalign)
++    putpadding(fp, pad, ' ');
++  return total + pad;
+ }
+ 
+-static int sprintsign(FILE *fp, bool negative, bool force, int *porder) {
+-  int o = 0;
+-  if (negative) {
+-    _fputc('-', fp);
+-    ++o;
+-  } else if (force) {
+-    _fputc('+', fp);
+-    ++o;
+-  }
+-  if (*porder > 1 && o > 0)
+-    *porder -= o;
+-  return o;
++static int put_integer(FILE *fp, const char *prefix, unsigned long long x, int base,
++                       const char *digits, int width, int prec, bool leftalign, char padding) {
++  char buf[32];
++  char *p = snprintullong2(buf + sizeof(buf), x, base, digits);
++  int len = strlen(p);
++  if (prec == 0 && x == 0)
++    len = 0;
++  int zeros = 0;
++  if (prec >= 0)
++    zeros = prec > len ? prec - len : 0;
++  else if (padding == '0' && !leftalign)
++    zeros = width - (int)strlen(prefix) - len;
++  return put_padded(fp, prefix, p, len, zeros > 0 ? zeros : 0, width, leftalign);
+ }
+ 
+ #ifndef __NO_FLONUM
+@@ -233,6 +209,46 @@ static char *put_scientific(char *p, long double x, int prec, bool alt, bool upp
+   return p;
+ }
+ 
++// Exact digits of an integral x >= 1e18.
++static char *put_big(char *p, long double x, int prec, bool alt) {
++  unsigned int d[36];
++  int n = 0, shift = 0;
++  while (x >= 9007199254740992.0) {   // 2^53
++    x /= 2;
++    ++shift;
++  }
++  unsigned long long m = (unsigned long long)x;
++  while (m != 0) {
++    d[n++] = (unsigned int)(m % 1000000000);
++    m /= 1000000000;
++  }
++  for (; shift > 0; --shift) {
++    unsigned int carry = 0;
++    for (int i = 0; i < n; ++i) {
++      unsigned int v = d[i] * 2 + carry;
++      carry = v >= 1000000000 ? 1 : 0;
++      d[i] = carry != 0 ? v - 1000000000 : v;
++    }
++    if (carry != 0)
++      d[n++] = carry;
++  }
++  bool started = false;
++  for (int i = n - 1; i >= 0; --i) {
++    for (unsigned int t = 100000000; t > 0; t /= 10) {
++      int g = (int)(d[i] / t % 10);
++      if (g != 0 || started) {
++        *p++ = (char)('0' + g);
++        started = true;
++      }
++    }
++  }
++  if (prec > 0 || alt)
++    *p++ = '.';
++  for (int i = prec > 300 ? 300 : prec; i > 0; --i)
++    *p++ = '0';
++  return p;
++}
++
+ static char *strip_zeros(char *start, char *p) {
+   char *dot = NULL;
+   for (char *q = start; q < p; ++q)
+@@ -247,9 +263,9 @@ static char *strip_zeros(char *start, char *p) {
+   return p;
+ }
+ 
+-static int printflonum(FILE *fp, long double x, int conv, int width, int prec, bool sign,
++static int printflonum(FILE *fp, long double x, int conv, int width, int prec, bool sign, bool space,
+                        bool leftalign, char padding, bool alt) {
+-  char body[400];   // sign + up to 18 digits + '.' + at most 300 decimals + exponent
++  char body[640];   // sign + up to 309 digits + '.' + at most 300 decimals
+   char *p = body;
+   bool upper = conv == 'F' || conv == 'E' || conv == 'G';
+   bool neg = signbit(x);
+@@ -257,8 +273,8 @@ static int printflonum(FILE *fp, long double x, int conv, int width, int prec, b
+     x = -x;
+   if (neg)
+     *p++ = '-';
+-  else if (sign)
+-    *p++ = '+';
++  else if (sign || space)
++    *p++ = sign ? '+' : ' ';
+   char *digits = p;
+   if (!isfinite(x)) {
+     const char *s = isnan(x) ? (upper ? "NAN" : "nan") : (upper ? "INF" : "inf");
+@@ -294,7 +310,7 @@ static int printflonum(FILE *fp, long double x, int conv, int width, int prec, b
+         p = strip_zeros(digits, p);
+     }
+   } else if (x >= 1e18) {
+-    p = put_scientific(p, x, prec < 0 ? 6 : prec, alt, upper, NULL);   // too big for the fixed path
++    p = put_big(p, x, prec < 0 ? 6 : prec, alt);
+   } else {
+     p = put_fixed(p, x, prec < 0 ? 6 : prec, alt);
+   }
+@@ -317,10 +333,6 @@ static int printflonum(FILE *fp, long double x, int conv, int width, int prec, b
+ #endif
+ 
+ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+-  char buf[PRINTF_BUFSIZ];
+-#define bufend  (buf + sizeof(buf))
+-  STATIC_ASSERT(sizeof(buf) >= (sizeof(long long) * CHAR_BIT + 2) / 3);
+-
+   const unsigned char *fmt = (const unsigned char*)fmt_;
+   int c, i;
+   int o;
+@@ -337,7 +349,7 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+     char padding = ' ';
+     int order = 0, suborder = 0;
+     bool has_prec = false, alt = false;
+-    bool sign = false;
++    bool sign = false, space = false;
+     bool leftalign = false;
+     bool sizez = false;
+     int nlong = 0;
+@@ -347,19 +359,21 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+       if (c == '+') sign = true;
+       else if (c == '-') leftalign = true;
+       else if (c == '#') alt = true;
++      else if (c == ' ') space = true;
++      else if (c == '0') padding = '0';
+       else break;
+       c = fmt[++i];
+     }
+-    if (c == '0') {
+-      padding = '0';
+-      c = fmt[++i];
+-    }
+     if (c >= '1' && c <= '9') {
+       order = c - '0';
+       while (c = fmt[++i], c >= '0' && c <= '9')
+         order = order * 10 + (c - '0');
+     } else if (c == '*') {
+       order = va_arg(ap, int);
++      if (order < 0) {
++        order = -order;
++        leftalign = true;
++      }
+       c = fmt[++i];
+     }
+     if (c == '.') {
+@@ -372,8 +386,13 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+       } else if (c == '*') {
+         suborder = va_arg(ap, int);
+         c = fmt[++i];
++        if (suborder < 0)
++          has_prec = false;
+       }
+     }
++    int prec = has_prec ? suborder : -1;
++    while (c == 'h')
++      c = fmt[++i];
+ 
+     if (tolower(c) == 'l') {
+       nlong = 1;
+@@ -401,15 +420,9 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+           }
+         }
+         bool negative = x < 0;
+-        unsigned long long ux = negative ? -x : x;
+-        if (negative || order > 0 || sign)
+-          o += sprintsign(fp, negative, sign, &order);
+-        char *p = snprintullong2(bufend, ux, 10, kHexDigits);
+-        if (suborder > order) {
+-          order = suborder;
+-          padding = '0';
+-        }
+-        o += snprintstr(fp, p, order, suborder, leftalign, padding);
++        unsigned long long ux = negative ? 0ULL - (unsigned long long)x : (unsigned long long)x;
++        o += put_integer(fp, negative ? "-" : sign ? "+" : space ? " " : "", ux, 10, kHexDigits,
++                         order, prec, leftalign, padding);
+       }
+       break;
+     case 'u':
+@@ -424,10 +437,7 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+           default: x = va_arg(ap, unsigned long long); break;  // case 2:
+           }
+         }
+-        char *p = snprintullong2(bufend, x, 10, kHexDigits);
+-        if (sign)
+-          *(--p) = '+';
+-        o += snprintstr(fp, p, order, suborder, leftalign, padding);
++        o += put_integer(fp, "", x, 10, kHexDigits, order, prec, leftalign, padding);
+       }
+       break;
+     case 'x': case 'X': case 'o':
+@@ -444,17 +454,14 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+           default: x = va_arg(ap, unsigned long long); break;  // case 2:
+           }
+         }
+-        o += snprintullong(fp, x, base, digits, order, padding);
++        const char *prefix = !alt || x == 0 ? "" : base == 8 ? "0" : c == 'X' ? "0X" : "0x";
++        o += put_integer(fp, prefix, x, base, digits, order, prec, leftalign, padding);
+       }
+       break;
+     case 'p':
+       {
+         void *ptr = va_arg(ap, void*);
+-        char *p = snprintullong2(bufend, (uintptr_t)ptr, 16, kHexDigits);
+-        p -= 2;
+-        p[0] = '0';
+-        p[1] = 'x';
+-        o += snprintstr(fp, p, order, suborder, leftalign, padding);
++        o += put_integer(fp, "0x", (uintptr_t)ptr, 16, kHexDigits, order, -1, leftalign, ' ');
+       }
+       break;
+     case 's':
+@@ -462,12 +469,17 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+         const char *s = va_arg(ap, const char*);
+         if (s == NULL)
+           s = "(null)";
+-        o += snprintstr(fp, s, order, suborder, leftalign, ' ');
++        int len = 0;
++        while ((prec < 0 || len < prec) && s[len] != '\0')
++          ++len;
++        o += put_padded(fp, "", s, len, 0, order, leftalign);
+       }
+       break;
+     case 'c':
+-      _fputc(va_arg(ap, unsigned int), fp);
+-      ++o;
++      {
++        char ch = va_arg(ap, int);
++        o += put_padded(fp, "", &ch, 1, 0, order, leftalign);
++      }
+       break;
+     case '%':
+       _fputc(c, fp);
+@@ -481,7 +493,7 @@ int vfprintf(FILE *fp, const char *fmt_, va_list ap) {
+         case 0:  x = va_arg(ap, double); break;
+         default: x = va_arg(ap, long double); break;
+         }
+-        o += printflonum(fp, x, c, order, has_prec ? suborder : -1, sign, leftalign, padding, alt);
++        o += printflonum(fp, x, c, order, prec, sign, space, leftalign, padding, alt);
+       }
+       break;
+ #endif
+diff --git a/libsrc/stdio/vfscanf.c b/libsrc/stdio/vfscanf.c
+index 96f194d..365d095 100644
+--- a/libsrc/stdio/vfscanf.c
++++ b/libsrc/stdio/vfscanf.c
+@@ -213,6 +213,79 @@ static bool read_store_chars(FILE *fp, int order, VaList *va) {
+   return true;
+ }
+ 
++// %[set], %[^set], and %s / %c with assignment suppression. `*pp` points at '[' and is moved to ']'.
++static bool read_set(FILE *fp, const unsigned char **pp, int order, char *dst) {
++  const unsigned char *p = *pp + 1;
++  bool invert = false;
++  if (*p == '^') {
++    invert = true;
++    ++p;
++  }
++  const unsigned char *start = p;
++  if (*p == ']')
++    ++p;
++  while (*p != '\0' && *p != ']')
++    ++p;
++  const unsigned char *end = p;
++  *pp = *p != '\0' ? p : p - 1;
++
++  int n = 0;
++  for (; order <= 0 || n < order; ++n) {
++    int c = fgetc(fp);
++    if (c == EOF)
++      break;
++    bool in = false;
++    for (const unsigned char *q = start; q < end; ++q) {
++      if (q + 2 < end && q[1] == '-') {
++        in = in || (q[0] <= c && c <= q[2]);
++        q += 2;
++      } else {
++        in = in || *q == c;
++      }
++    }
++    if (in == invert) {
++      ungetc(c, fp);
++      break;
++    }
++    if (dst != NULL)
++      *dst++ = c;
++  }
++  if (n > 0 && dst != NULL)
++    *dst = '\0';
++  return n > 0;
++}
++
++static bool skip_item(FILE *fp, int c, int order) {
++  long long x;
++  switch (c) {
++  case 'd': case 'i': case 'u':  return read_llong(fp, 10, &x);
++  case 'x':  return read_llong(fp, 16, &x);
++  case 'o':  return read_llong(fp, 8, &x);
++#ifndef __NO_FLONUM
++  case 'f': case 'e': case 'g':
++    {
++      long double y;
++      return read_ldouble(fp, &y);
++    }
++#endif
++  case 's':
++    {
++      int n = 0;
++      for (; order <= 0 || n < order; ++n) {
++        int in = fgetc(fp);
++        if (in == EOF)
++          break;
++        if (isspace(in)) {
++          ungetc(in, fp);
++          break;
++        }
++      }
++      return n > 0;
++    }
++  default:  return false;
++  }
++}
++
+ static void skip_spaces(FILE *fp) {
+   int c;
+   while (c = fgetc(fp), isspace(c))
+@@ -235,6 +308,11 @@ int vfscanf(FILE *restrict fp, const char *restrict format, va_list ap) {
+       c = *(++p);
+       if (c != '%') {
+         int order = 0;
++        bool suppress = false;
++        if (c == '*') {
++          suppress = true;
++          c = *(++p);
++        }
+         if (isdigit(c)) {
+           order = c - '0';
+           while (c = *(++p), isdigit(c))
+@@ -247,6 +325,8 @@ int vfscanf(FILE *restrict fp, const char *restrict format, va_list ap) {
+             ++long_count;
+           else if (c == 'L')
+             long_count += 2;
++          else if (c == 'h')
++            continue;
+           else
+             break;
+         }
+@@ -260,6 +340,26 @@ int vfscanf(FILE *restrict fp, const char *restrict format, va_list ap) {
+           continue;
+         }
+ 
++        if (c == '[') {
++          int c1 = fgetc(fp);
++          if (c1 == EOF)  // Input failure.
++            return count > 0 ? count : EOF;
++          ungetc(c1, fp);
++          if (!read_set(fp, &p, order, suppress ? NULL : va_arg(va.ap, char*)))
++            return count;
++          if (!suppress)
++            ++count;
++          continue;
++        }
++
++        if (c == 'c' && suppress) {
++          for (int k = order > 0 ? order : 1; k > 0; --k) {
++            if (fgetc(fp) == EOF)
++              return count > 0 ? count : EOF;
++          }
++          continue;
++        }
++
+         if (c == 'c' && long_count == 0) {  // Leading white-spaces are not skipped. `%lc` is not supported.
+           if (!read_store_chars(fp, order, &va))  // Input failure.
+             return count > 0 ? count : EOF;
+@@ -274,6 +374,12 @@ int vfscanf(FILE *restrict fp, const char *restrict format, va_list ap) {
+           return count > 0 ? count : EOF;
+         ungetc(c2, fp);
+ 
++        if (suppress) {
++          if (!skip_item(fp, c, order))
++            return count;
++          continue;
++        }
++
+         switch (c) {
+         case 'u':
+           // No special handling for unsigned?
+@@ -297,7 +403,7 @@ int vfscanf(FILE *restrict fp, const char *restrict format, va_list ap) {
+           }
+           break;
+ #ifndef __NO_FLONUM
+-        case 'f':
++        case 'f': case 'e': case 'g':
+           if (read_store_float(fp, long_count, &va)) {
+             ++count;
+             continue;

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.4: Comparisons Made by Sequential Search and Binary Search | Data Structures (Using ‘C’)</title>
+<meta name="description" content="Program 9.4 of Data Structures (Using ‘C’): Comparisons Made by Sequential Search and Binary Search. C code, output, explanation and an in-browser Run button.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="36" height="36"><span><b>Data Structures (Using ‘C’)</b><small>Practical Companion</small></span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><button class="chbtn on" type="button" aria-expanded="false">Chapters <span aria-hidden="true">&#9662;</span></button><a href="setup.html">Setup</a></nav></div><div class="mega" id="mega" hidden><div class="wrap"><a href="ch01.html"><span class="sn">1</span><span>Data Structure – Basic Concepts and Notations<small>1 program</small></span></a><a href="ch02.html"><span class="sn">2</span><span>Analysis of Algorithms<small>3 programs</small></span></a><a href="ch03.html"><span class="sn">3</span><span>Arrays<small>8 programs</small></span></a><a href="ch04.html"><span class="sn">4</span><span>Linked Lists<small>6 programs</small></span></a><a href="ch05.html"><span class="sn">5</span><span>Doubly and Circular Linked Lists<small>6 programs</small></span></a><a href="ch06.html"><span class="sn">6</span><span>Stacks<small>11 programs</small></span></a><a href="ch07.html"><span class="sn">7</span><span>Queues<small>5 programs</small></span></a><a href="ch08.html"><span class="sn">8</span><span>Trees<small>5 programs</small></span></a><a href="ch09.html"><span class="sn">9</span><span>Searching Algorithms<small>4 programs</small></span></a><a href="ch10.html"><span class="sn">10</span><span>Sorting Algorithms<small>6 programs</small></span></a></div></div></header>
+<div class="wrap cols">
+<aside class="side" id="side" aria-label="Chapters"><p class="sh">Chapters</p><details><summary><span class="sn">1</span>Data Structure – Basic Concepts and Notations</summary><ul><li><a href="ch01.html">All programs of Chapter 1</a></li><li><a href="c01p01.html"><b>1.1</b> Mathematical Functions Used in Data Structures</a></li></ul></details><details><summary><span class="sn">2</span>Analysis of Algorithms</summary><ul><li><a href="ch02.html">All programs of Chapter 2</a></li><li><a href="c02p01.html"><b>2.1</b> Largest of N Numbers</a></li><li><a href="c02p02.html"><b>2.2</b> Counting the Operations of a Single Loop and a Nested Loop</a></li><li><a href="c02p03.html"><b>2.3</b> Sum of the First N Natural Numbers by a Loop and by the Formula</a></li></ul></details><details><summary><span class="sn">3</span>Arrays</summary><ul><li><a href="ch03.html">All programs of Chapter 3</a></li><li><a href="c03p01.html"><b>3.1</b> Declaration, Initialization and Access of a One-Dimensional Array</a></li><li><a href="c03p02.html"><b>3.2</b> Displaying a Two-Dimensional Array in Matrix Form</a></li><li><a href="c03p03.html"><b>3.3</b> Traversal of an Array</a></li><li><a href="c03p04.html"><b>3.4</b> Insertion in an Array</a></li><li><a href="c03p05.html"><b>3.5</b> Deletion from an Array</a></li><li><a href="c03p06.html"><b>3.6</b> Addition of Two Matrices</a></li><li><a href="c03p07.html"><b>3.7</b> Multiplication of Two Matrices</a></li><li><a href="c03p08.html"><b>3.8</b> Triplet Representation of a Sparse Matrix</a></li></ul></details><details><summary><span class="sn">4</span>Linked Lists</summary><ul><li><a href="ch04.html">All programs of Chapter 4</a></li><li><a href="c04p01.html"><b>4.1</b> Static Representation of a Linked List</a></li><li><a href="c04p02.html"><b>4.2</b> Creation and Traversal of a Singly Linked List</a></li><li><a href="c04p03.html"><b>4.3</b> Insertion in a Singly Linked List</a></li><li><a href="c04p04.html"><b>4.4</b> Deletion from a Singly Linked List</a></li><li><a href="c04p05.html"><b>4.5</b> Searching in a Singly Linked List</a></li><li><a href="c04p06.html"><b>4.6</b> Insertion and Searching in a Sorted Linked List</a></li></ul></details><details><summary><span class="sn">5</span>Doubly and Circular Linked Lists</summary><ul><li><a href="ch05.html">All programs of Chapter 5</a></li><li><a href="c05p01.html"><b>5.1</b> Creation and Traversal of a Doubly Linked List</a></li><li><a href="c05p02.html"><b>5.2</b> Insertion in a Doubly Linked List</a></li><li><a href="c05p03.html"><b>5.3</b> Deletion from a Doubly Linked List</a></li><li><a href="c05p04.html"><b>5.4</b> Creation and Traversal of a Circular Linked List</a></li><li><a href="c05p05.html"><b>5.5</b> Insertion in a Circular Linked List</a></li><li><a href="c05p06.html"><b>5.6</b> Deletion from a Circular Linked List</a></li></ul></details><details><summary><span class="sn">6</span>Stacks</summary><ul><li><a href="ch06.html">All programs of Chapter 6</a></li><li><a href="c06p01.html"><b>6.1</b> Stack Operations Using an Array</a></li><li><a href="c06p02.html"><b>6.2</b> Stack Operations Using a Linked List</a></li><li><a href="c06p03.html"><b>6.3</b> Reversal of a String Using a Stack</a></li><li><a href="c06p04.html"><b>6.4</b> Matching of Parentheses Using a Stack</a></li><li><a href="c06p05.html"><b>6.5</b> Conversion of an Infix Expression into Postfix Form</a></li><li><a href="c06p06.html"><b>6.6</b> Conversion of an Infix Expression into Prefix Form</a></li><li><a href="c06p07.html"><b>6.7</b> Evaluation of a Postfix Expression</a></li><li><a href="c06p08.html"><b>6.8</b> Factorial of a Number Using Recursion</a></li><li><a href="c06p09.html"><b>6.9</b> Fibonacci Series Using Recursion</a></li><li><a href="c06p10.html"><b>6.10</b> Tower of Hanoi Using Recursion</a></li><li><a href="c06p11.html"><b>6.11</b> Factorial of a Number Using an Explicit Stack</a></li></ul></details><details><summary><span class="sn">7</span>Queues</summary><ul><li><a href="ch07.html">All programs of Chapter 7</a></li><li><a href="c07p01.html"><b>7.1</b> Queue Using an Array</a></li><li><a href="c07p02.html"><b>7.2</b> Queue Using a Linked List</a></li><li><a href="c07p03.html"><b>7.3</b> Circular Queue Using an Array</a></li><li><a href="c07p04.html"><b>7.4</b> Priority Queue Using a Sorted Linked List</a></li><li><a href="c07p05.html"><b>7.5</b> DeQueue Using a Circular Array</a></li></ul></details><details><summary><span class="sn">8</span>Trees</summary><ul><li><a href="ch08.html">All programs of Chapter 8</a></li><li><a href="c08p01.html"><b>8.1</b> Recursive Traversal of a Binary Tree</a></li><li><a href="c08p02.html"><b>8.2</b> Iterative Traversal of a Binary Tree</a></li><li><a href="c08p03.html"><b>8.3</b> Creation of a Binary Search Tree</a></li><li><a href="c08p04.html"><b>8.4</b> Searching in a Binary Search Tree</a></li><li><a href="c08p05.html"><b>8.5</b> Deletion of Nodes from a Binary Search Tree</a></li></ul></details><details open><summary><span class="sn">9</span>Searching Algorithms</summary><ul><li><a href="ch09.html">All programs of Chapter 9</a></li><li><a href="c09p01.html"><b>9.1</b> Sequential Search in an Array</a></li><li><a href="c09p02.html"><b>9.2</b> Iterative Binary Search in a Sorted Array</a></li><li><a href="c09p03.html"><b>9.3</b> Recursive Binary Search in a Sorted Array</a></li><li><a href="c09p04.html" class=on><b>9.4</b> Comparisons Made by Sequential Search and Binary Search</a></li></ul></details><details><summary><span class="sn">10</span>Sorting Algorithms</summary><ul><li><a href="ch10.html">All programs of Chapter 10</a></li><li><a href="c10p01.html"><b>10.1</b> Selection Sort</a></li><li><a href="c10p02.html"><b>10.2</b> Insertion Sort</a></li><li><a href="c10p03.html"><b>10.3</b> Bubble Sort with a Swap Flag</a></li><li><a href="c10p04.html"><b>10.4</b> Quick Sort</a></li><li><a href="c10p05.html"><b>10.5</b> Merge Sort</a></li><li><a href="c10p06.html"><b>10.6</b> Heap Sort</a></li></ul></details></aside>
+<main id="main">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch09.html">Chapter 9</a> &rsaquo; Program 9.4</p>
+<p class="kicker">Chapter 9 &middot; Program 4 of 4</p>
+<h1><span class="num">Program 9.4</span> Comparisons Made by Sequential Search and Binary Search</h1>
+<p class="sec">Section 9.4.2 of the textbook: Time Complexity of Binary Search</p>
+<section><h2>About this program</h2><p>Six keys are searched for in a sorted array of 1000 even numbers by both methods, and the number of comparisons made by each method is printed.</p></section>
+<section><h2>Program</h2>
+<div class="code"><div class="codehead"><span class="fname">search_comparisons.c <small>52 lines</small></span><span class="acts"><button class="btn" type="button" data-act="copy">Copy Code</button><a class="btn" href="code/c09p04_search_comparisons.c" download="search_comparisons.c">Download</a><button class="btn run" type="button" data-act="goto-run">&#9654; Run Program</button></span></div>
+<pre class="hl" tabindex="0" aria-label="Source code of search_comparisons.c"><code><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cp">#define SIZE 1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* number of comparisons made by sequential search */</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">sequentialCount</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* number of comparisons made by binary search */</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">binaryCount</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">low</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">high</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">low</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">high</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">SIZE</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">keys</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="mi">1001</span><span class="p">};</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="cm">/* sorted array of the even numbers 2, 4, 6, ..., 2000 */</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">SIZE</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Number of elements = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">SIZE</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"   Key   Sequential   Binary</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%6d %12d %8d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+</span><span class="ln"><span class="w">               </span><span class="n">sequentialCount</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+</span><span class="ln"><span class="w">               </span><span class="n">binaryCount</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">]));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre></div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c09p04.png" width="660" height="288" alt="Screenshot of search_comparisons.c compiled and run in a terminal; the same output is given as text below" loading="lazy"><figcaption>Program 9.4 compiled with GCC 13.3 and run. The output is the same as in the textbook.</figcaption></figure>
+<details class="txt"><summary>Show the output as text</summary><pre id="expected">Number of elements = 1000
+   Key   Sequential   Binary
+     2            1        9
+   500          250        2
+  1000          500        1
+  1500          750        2
+  2000         1000       10
+  1001         1000        9
+</pre></details></section>
+<section><h2>How the program works</h2><p>The first <code class="nb">for</code> loop of <code class="nb">main()</code> fills the array with the even numbers 2, 4, 6 and so on up to 2000, so that the element at the index <code class="nb">i</code> is 2 × (<code class="nb">i</code> + 1). The functions <code class="nb">sequentialCount()</code> and <code class="nb">binaryCount()</code> carry out the two searches without printing their steps, and each returns the value of its counter <code class="nb">count</code>. The second <code class="nb">for</code> loop prints one line for every key.</p><p>The key 2 is the first element, so sequential search finds it in 1 comparison, whereas binary search needs 9 comparisons to narrow the array down to it. The keys 500, 1000 and 1500 stand at the positions 250, 500 and 750, and sequential search needs exactly that many comparisons. Binary search finds 1000 in 1 comparison, because its index 499 is the first value of <code class="nb">mid</code>, and it finds 500 and 1500 in 2 comparisons each, because they are the middle elements of the two halves. The last element 2000 needs 1000 comparisons by sequential search and 10 comparisons by binary search, which is the maximum given by Table 9.5. The key 1001 is not present in the array: sequential search compares it with all the 1000 elements, and binary search reports its absence after 9 comparisons.</p><p>The output also shows that binary search is not faster for every single key. A key that lies at the beginning of the array, such as 2, is found sooner by sequential search. Over all the keys, however, binary search never needs more than 10 comparisons in this array, whereas sequential search needs 500.5 comparisons on the average.</p></section>
+<section><h2>Time and memory</h2><div class="facts"><div><small>Time</small><b>O(n) and O(log n)</b></div><div><small>Extra memory</small><b>O(1)</b></div><p>O(n) by sequential search; O(log n) by binary search.</p></div></section>
+<section class="runner" id="run"><h2>Run it yourself</h2>
+<p class="muted">Change the program if you like and press <b>Run</b>. A C compiler works inside this page, so nothing has to be installed.</p>
+<div class="ed"><div class="gut" aria-hidden="true"></div><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Program to run">#include &lt;stdio.h&gt;
+
+#define SIZE 1000
+
+/* number of comparisons made by sequential search */
+int sequentialCount(int a[], int n, int key) {
+    int i, count = 0;
+    for (i = 0; i &lt; n; i++) {
+        count++;
+        if (a[i] == key) {
+            break;
+        }
+    }
+    return count;
+}
+
+/* number of comparisons made by binary search */
+int binaryCount(int a[], int n, int key) {
+    int low = 0, high = n - 1, mid, count = 0;
+    while (low &lt;= high) {
+        mid = (low + high) / 2;
+        count++;
+        if (a[mid] == key) {
+            break;
+        } else if (a[mid] &lt; key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return count;
+}
+
+int main() {
+    int a[SIZE];
+    int keys[6] = {2, 500, 1000, 1500, 2000, 1001};
+    int i;
+
+    /* sorted array of the even numbers 2, 4, 6, ..., 2000 */
+    for (i = 0; i &lt; SIZE; i++) {
+        a[i] = 2 * (i + 1);
+    }
+
+    printf("Number of elements = %d\n", SIZE);
+    printf("   Key   Sequential   Binary\n");
+    for (i = 0; i &lt; 6; i++) {
+        printf("%6d %12d %8d\n", keys[i],
+               sequentialCount(a, SIZE, keys[i]),
+               binaryCount(a, SIZE, keys[i]));
+    }
+    return 0;
+}
+</textarea></div>
+<details class="stdin"><summary>Input for the program (only when it uses scanf)</summary><textarea id="stdin" rows="2" spellcheck="false" aria-label="Input for the program" placeholder="Type the values here before pressing Run, e.g. 5 10 20"></textarea></details>
+<div class="runbar"><button class="btn run" type="button" data-act="exec">&#9654; Run</button><button class="btn" type="button" data-act="stop" hidden>Stop</button><button class="btn" type="button" data-act="reset">Reset code</button><span class="status" role="status"></span></div>
+<pre class="out" id="out" hidden tabindex="0" aria-label="Output of your program"></pre>
+<p class="verdict" id="verdict" hidden></p>
+<h3>Try these changes</h3><ol class="tries"><li><p>Search for 1998, the element before the last.</p><p class="see">You should see: <code class="exp">1998          999        9</code></p><button class="btn small" type="button" data-try="0">Load and run this change</button></li><li><p>Search for 4, the second element, instead of 2. Binary search needs all its 10 comparisons.</p><p class="see">You should see: <code class="exp">4            2       10</code></p><button class="btn small" type="button" data-try="1">Load and run this change</button></li></ol>
+<script type="application/json" id="tries">[{"p": [["2000, 1001}", "1998, 1001}"]], "x": "  1998          999        9"}, {"p": [["{2, 500", "{4, 500"]], "x": "     4            2       10"}]</script></section>
+<section><h2>Common mistakes</h2><dl class="mist"><dt>Comparing the two methods on an unsorted array</dt><dd>Binary search needs a sorted array, so the counts would have no meaning.</dd><dt>Drawing a conclusion from one key only</dt><dd>Sequential search is quicker for the first element. The worst and the average cases decide which method is better.</dd></dl></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Why does binary search need at most 10 comparisons for 1000 elements?</summary><p>1000 elements can be halved about 10 times until one remains, because 2¹⁰ = 1024.</p></details><details class="qa"><summary>For which key does sequential search win?</summary><p>For a key near the beginning of the array, such as 2.</p></details><details class="qa"><summary>What is the average number of comparisons of a successful sequential search?</summary><p>(n + 1)/2, which is 500.5 for 1000 elements.</p></details></section>
+
+<section><h2>Running it on your computer</h2><p>Download the file, or paste the code into a new file named <code>search_comparisons.c</code>. Open a terminal in the same folder and type:</p>
+<pre class="cmd">gcc search_comparisons.c -o search_comparisons
+./search_comparisons</pre><p class="muted">In the Windows Command Prompt, type <code>search_comparisons</code> in the second line instead of <code>./search_comparisons</code>. See <a href="setup.html">Setup</a> to install a compiler.</p></section>
+<p class="muted small">The numbers of sections, tables, figures and algorithms on this page are those of the textbook.</p>
+<nav class="prevnext" aria-label="Previous and next program"><a class="pn" href="c09p03.html"><small>&larr; Program 9.3</small>Recursive Binary Search in a Sorted Array</a><a class="pn next" href="c10p01.html"><small>Program 10.1 &rarr;</small>Selection Sort</a></nav>
+</main>
+</div>
+<footer><div class="wrap">Companion website to the textbook <i>Data Structures (Using ‘C’)</i> by Dr. Puneet Kumar.</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

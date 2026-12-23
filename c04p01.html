@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.1: Static Representation of a Linked List | Data Structures (Using ‘C’)</title>
+<meta name="description" content="Program 4.1 of Data Structures (Using ‘C’): Static Representation of a Linked List. C code, output, explanation and an in-browser Run button.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="36" height="36"><span><b>Data Structures (Using ‘C’)</b><small>Practical Companion</small></span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><button class="chbtn on" type="button" aria-expanded="false">Chapters <span aria-hidden="true">&#9662;</span></button><a href="setup.html">Setup</a></nav></div><div class="mega" id="mega" hidden><div class="wrap"><a href="ch01.html"><span class="sn">1</span><span>Data Structure – Basic Concepts and Notations<small>1 program</small></span></a><a href="ch02.html"><span class="sn">2</span><span>Analysis of Algorithms<small>3 programs</small></span></a><a href="ch03.html"><span class="sn">3</span><span>Arrays<small>8 programs</small></span></a><a href="ch04.html"><span class="sn">4</span><span>Linked Lists<small>6 programs</small></span></a><a href="ch05.html"><span class="sn">5</span><span>Doubly and Circular Linked Lists<small>6 programs</small></span></a><a href="ch06.html"><span class="sn">6</span><span>Stacks<small>11 programs</small></span></a><a href="ch07.html"><span class="sn">7</span><span>Queues<small>5 programs</small></span></a><a href="ch08.html"><span class="sn">8</span><span>Trees<small>5 programs</small></span></a><a href="ch09.html"><span class="sn">9</span><span>Searching Algorithms<small>4 programs</small></span></a><a href="ch10.html"><span class="sn">10</span><span>Sorting Algorithms<small>6 programs</small></span></a></div></div></header>
+<div class="wrap cols">
+<aside class="side" id="side" aria-label="Chapters"><p class="sh">Chapters</p><details><summary><span class="sn">1</span>Data Structure – Basic Concepts and Notations</summary><ul><li><a href="ch01.html">All programs of Chapter 1</a></li><li><a href="c01p01.html"><b>1.1</b> Mathematical Functions Used in Data Structures</a></li></ul></details><details><summary><span class="sn">2</span>Analysis of Algorithms</summary><ul><li><a href="ch02.html">All programs of Chapter 2</a></li><li><a href="c02p01.html"><b>2.1</b> Largest of N Numbers</a></li><li><a href="c02p02.html"><b>2.2</b> Counting the Operations of a Single Loop and a Nested Loop</a></li><li><a href="c02p03.html"><b>2.3</b> Sum of the First N Natural Numbers by a Loop and by the Formula</a></li></ul></details><details><summary><span class="sn">3</span>Arrays</summary><ul><li><a href="ch03.html">All programs of Chapter 3</a></li><li><a href="c03p01.html"><b>3.1</b> Declaration, Initialization and Access of a One-Dimensional Array</a></li><li><a href="c03p02.html"><b>3.2</b> Displaying a Two-Dimensional Array in Matrix Form</a></li><li><a href="c03p03.html"><b>3.3</b> Traversal of an Array</a></li><li><a href="c03p04.html"><b>3.4</b> Insertion in an Array</a></li><li><a href="c03p05.html"><b>3.5</b> Deletion from an Array</a></li><li><a href="c03p06.html"><b>3.6</b> Addition of Two Matrices</a></li><li><a href="c03p07.html"><b>3.7</b> Multiplication of Two Matrices</a></li><li><a href="c03p08.html"><b>3.8</b> Triplet Representation of a Sparse Matrix</a></li></ul></details><details open><summary><span class="sn">4</span>Linked Lists</summary><ul><li><a href="ch04.html">All programs of Chapter 4</a></li><li><a href="c04p01.html" class=on><b>4.1</b> Static Representation of a Linked List</a></li><li><a href="c04p02.html"><b>4.2</b> Creation and Traversal of a Singly Linked List</a></li><li><a href="c04p03.html"><b>4.3</b> Insertion in a Singly Linked List</a></li><li><a href="c04p04.html"><b>4.4</b> Deletion from a Singly Linked List</a></li><li><a href="c04p05.html"><b>4.5</b> Searching in a Singly Linked List</a></li><li><a href="c04p06.html"><b>4.6</b> Insertion and Searching in a Sorted Linked List</a></li></ul></details><details><summary><span class="sn">5</span>Doubly and Circular Linked Lists</summary><ul><li><a href="ch05.html">All programs of Chapter 5</a></li><li><a href="c05p01.html"><b>5.1</b> Creation and Traversal of a Doubly Linked List</a></li><li><a href="c05p02.html"><b>5.2</b> Insertion in a Doubly Linked List</a></li><li><a href="c05p03.html"><b>5.3</b> Deletion from a Doubly Linked List</a></li><li><a href="c05p04.html"><b>5.4</b> Creation and Traversal of a Circular Linked List</a></li><li><a href="c05p05.html"><b>5.5</b> Insertion in a Circular Linked List</a></li><li><a href="c05p06.html"><b>5.6</b> Deletion from a Circular Linked List</a></li></ul></details><details><summary><span class="sn">6</span>Stacks</summary><ul><li><a href="ch06.html">All programs of Chapter 6</a></li><li><a href="c06p01.html"><b>6.1</b> Stack Operations Using an Array</a></li><li><a href="c06p02.html"><b>6.2</b> Stack Operations Using a Linked List</a></li><li><a href="c06p03.html"><b>6.3</b> Reversal of a String Using a Stack</a></li><li><a href="c06p04.html"><b>6.4</b> Matching of Parentheses Using a Stack</a></li><li><a href="c06p05.html"><b>6.5</b> Conversion of an Infix Expression into Postfix Form</a></li><li><a href="c06p06.html"><b>6.6</b> Conversion of an Infix Expression into Prefix Form</a></li><li><a href="c06p07.html"><b>6.7</b> Evaluation of a Postfix Expression</a></li><li><a href="c06p08.html"><b>6.8</b> Factorial of a Number Using Recursion</a></li><li><a href="c06p09.html"><b>6.9</b> Fibonacci Series Using Recursion</a></li><li><a href="c06p10.html"><b>6.10</b> Tower of Hanoi Using Recursion</a></li><li><a href="c06p11.html"><b>6.11</b> Factorial of a Number Using an Explicit Stack</a></li></ul></details><details><summary><span class="sn">7</span>Queues</summary><ul><li><a href="ch07.html">All programs of Chapter 7</a></li><li><a href="c07p01.html"><b>7.1</b> Queue Using an Array</a></li><li><a href="c07p02.html"><b>7.2</b> Queue Using a Linked List</a></li><li><a href="c07p03.html"><b>7.3</b> Circular Queue Using an Array</a></li><li><a href="c07p04.html"><b>7.4</b> Priority Queue Using a Sorted Linked List</a></li><li><a href="c07p05.html"><b>7.5</b> DeQueue Using a Circular Array</a></li></ul></details><details><summary><span class="sn">8</span>Trees</summary><ul><li><a href="ch08.html">All programs of Chapter 8</a></li><li><a href="c08p01.html"><b>8.1</b> Recursive Traversal of a Binary Tree</a></li><li><a href="c08p02.html"><b>8.2</b> Iterative Traversal of a Binary Tree</a></li><li><a href="c08p03.html"><b>8.3</b> Creation of a Binary Search Tree</a></li><li><a href="c08p04.html"><b>8.4</b> Searching in a Binary Search Tree</a></li><li><a href="c08p05.html"><b>8.5</b> Deletion of Nodes from a Binary Search Tree</a></li></ul></details><details><summary><span class="sn">9</span>Searching Algorithms</summary><ul><li><a href="ch09.html">All programs of Chapter 9</a></li><li><a href="c09p01.html"><b>9.1</b> Sequential Search in an Array</a></li><li><a href="c09p02.html"><b>9.2</b> Iterative Binary Search in a Sorted Array</a></li><li><a href="c09p03.html"><b>9.3</b> Recursive Binary Search in a Sorted Array</a></li><li><a href="c09p04.html"><b>9.4</b> Comparisons Made by Sequential Search and Binary Search</a></li></ul></details><details><summary><span class="sn">10</span>Sorting Algorithms</summary><ul><li><a href="ch10.html">All programs of Chapter 10</a></li><li><a href="c10p01.html"><b>10.1</b> Selection Sort</a></li><li><a href="c10p02.html"><b>10.2</b> Insertion Sort</a></li><li><a href="c10p03.html"><b>10.3</b> Bubble Sort with a Swap Flag</a></li><li><a href="c10p04.html"><b>10.4</b> Quick Sort</a></li><li><a href="c10p05.html"><b>10.5</b> Merge Sort</a></li><li><a href="c10p06.html"><b>10.6</b> Heap Sort</a></li></ul></details></aside>
+<main id="main">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.1</p>
+<p class="kicker">Chapter 4 &middot; Program 1 of 6</p>
+<h1><span class="num">Program 4.1</span> Static Representation of a Linked List</h1>
+<p class="sec">Section 4.5.1 of the textbook: Static Representation Using Arrays</p>
+<section><h2>About this program</h2><p>The arrays <code class="nb">data</code> and <code class="nb">next</code> hold the list. Items are inserted and deleted, and the list is displayed after each operation together with the values of <code class="nb">head</code> and <code class="nb">avail</code>.</p><p>It implements Algorithm 4.1 (Insert an Item in a Linked List Stored in Arrays) and Algorithm 4.2 (Delete a Node from a Linked List Stored in Arrays) of the textbook.</p></section>
+<section><h2>Program</h2>
+<div class="code"><div class="codehead"><span class="fname">static_list.c <small>100 lines</small></span><span class="acts"><button class="btn" type="button" data-act="copy">Copy Code</button><a class="btn" href="code/c04p01_static_list.c" download="static_list.c">Download</a><button class="btn run" type="button" data-act="goto-run">&#9654; Run Program</button></span></div>
+<pre class="hl" tabindex="0" aria-label="Source code of static_list.c"><code><span class="ln"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span class="ln"><span class="cp">#define MAX 8</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">MAX</span><span class="p">];</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">avail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* join all the free cells into one list */</span>
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">next</span><span class="p">[</span><span class="n">MAX</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="cm">/* take one cell from the list of free cells */</span>
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">getCell</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">avail</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">avail</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Overflow: no free cell</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">avail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">avail</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">cell</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">insertAtBeginning</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getCell</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cell</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">data</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cell</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">insertAfter</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cell</span><span class="p">,</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">ptr</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d not found</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getCell</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cell</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">data</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cell</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">deleteItem</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="n">preptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">ptr</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">preptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d not found</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">preptr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">next</span><span class="p">[</span><span class="n">preptr</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">avail</span><span class="p">;</span><span class="w">    </span><span class="cm">/* give the cell back */</span>
+</span><span class="ln"><span class="w">    </span><span class="n">avail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"List:"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">" %d"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">ptr</span><span class="p">]);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">[</span><span class="n">ptr</span><span class="p">];</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"   (head = %d, avail = %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="n">avail</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">initialize</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertAtBeginning</span><span class="p">(</span><span class="mi">40</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertAtBeginning</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertAtBeginning</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"After inserting 30 after 20:</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertAfter</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"After deleting 20:</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">deleteItem</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"After inserting 5 at the beginning:</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">insertAtBeginning</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="n">display</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre></div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p01.png" width="660" height="266" alt="Screenshot of static_list.c compiled and run in a terminal; the same output is given as text below" loading="lazy"><figcaption>Program 4.1 compiled with GCC 13.3 and run. The output is the same as in the textbook.</figcaption></figure>
+<details class="txt"><summary>Show the output as text</summary><pre id="expected">List: 10 20 40   (head = 2, avail = 3)
+After inserting 30 after 20:
+List: 10 20 30 40   (head = 2, avail = 4)
+After deleting 20:
+List: 10 30 40   (head = 2, avail = 1)
+After inserting 5 at the beginning:
+List: 5 10 30 40   (head = 1, avail = 4)
+</pre></details></section>
+<section><h2>How the program works</h2><p>The function <code class="nb">initialize()</code> joins all the eight cells into the list of free cells, and <code class="nb">getCell()</code> removes the first cell from this list. The first three calls of <code class="nb">insertAtBeginning()</code> receive the cells 0, 1 and 2 for 40, 20 and 10, which gives the arrangement of Fig. 4.4.</p><p>In <code class="nb">insertAfter(20, 30)</code>, the loop stops at the cell 1, and the new item 30 is placed in the cell 3 and linked after it. The call <code class="nb">deleteItem(20)</code> links the cell 2 directly to the cell 3 and returns the cell 1 to the list of free cells, so <code class="nb">avail</code> becomes 1. The last insertion therefore uses the cell 1 again for the item 5. The output agrees with Table 4.2 at every stage.</p></section>
+<section><h2>Time and memory</h2><div class="facts"><div><small>Time</small><b>O(1) and O(n)</b></div><div><small>Extra memory</small><b>O(1)</b></div><p>O(1) for an insertion at the beginning; O(n) for an operation that first has to find an item.</p></div><p>The static representation is simple, and it can be used in a programming language that has no pointers. The number of nodes, however, can never exceed the size of the arrays, and the memory of the unused cells remains reserved.</p></section>
+<section class="runner" id="run"><h2>Run it yourself</h2>
+<p class="muted">Change the program if you like and press <b>Run</b>. A C compiler works inside this page, so nothing has to be installed.</p>
+<div class="ed"><div class="gut" aria-hidden="true"></div><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Program to run">#include &lt;stdio.h&gt;
+#define MAX 8
+
+int data[MAX];
+int next[MAX];
+int head = -1;
+int avail = 0;
+
+/* join all the free cells into one list */
+void initialize() {
+    int i;
+    for (i = 0; i &lt; MAX - 1; i++) {
+        next[i] = i + 1;
+    }
+    next[MAX - 1] = -1;
+}
+
+/* take one cell from the list of free cells */
+int getCell() {
+    int cell = avail;
+    if (avail == -1) {
+        printf("Overflow: no free cell\n");
+    } else {
+        avail = next[avail];
+    }
+    return cell;
+}
+
+void insertAtBeginning(int item) {
+    int cell = getCell();
+    if (cell != -1) {
+        data[cell] = item;
+        next[cell] = head;
+        head = cell;
+    }
+}
+
+void insertAfter(int key, int item) {
+    int cell, ptr = head;
+    while (ptr != -1 &amp;&amp; data[ptr] != key) {
+        ptr = next[ptr];
+    }
+    if (ptr == -1) {
+        printf("%d not found\n", key);
+        return;
+    }
+    cell = getCell();
+    if (cell != -1) {
+        data[cell] = item;
+        next[cell] = next[ptr];
+        next[ptr] = cell;
+    }
+}
+
+void deleteItem(int key) {
+    int ptr = head, preptr = -1;
+    while (ptr != -1 &amp;&amp; data[ptr] != key) {
+        preptr = ptr;
+        ptr = next[ptr];
+    }
+    if (ptr == -1) {
+        printf("%d not found\n", key);
+        return;
+    }
+    if (preptr == -1) {
+        head = next[ptr];
+    } else {
+        next[preptr] = next[ptr];
+    }
+    next[ptr] = avail;    /* give the cell back */
+    avail = ptr;
+}
+
+void display() {
+    int ptr = head;
+    printf("List:");
+    while (ptr != -1) {
+        printf(" %d", data[ptr]);
+        ptr = next[ptr];
+    }
+    printf("   (head = %d, avail = %d)\n", head, avail);
+}
+
+int main() {
+    initialize();
+    insertAtBeginning(40);
+    insertAtBeginning(20);
+    insertAtBeginning(10);
+    display();
+    printf("After inserting 30 after 20:\n");
+    insertAfter(20, 30);
+    display();
+    printf("After deleting 20:\n");
+    deleteItem(20);
+    display();
+    printf("After inserting 5 at the beginning:\n");
+    insertAtBeginning(5);
+    display();
+    return 0;
+}
+</textarea></div>
+<details class="stdin"><summary>Input for the program (only when it uses scanf)</summary><textarea id="stdin" rows="2" spellcheck="false" aria-label="Input for the program" placeholder="Type the values here before pressing Run, e.g. 5 10 20"></textarea></details>
+<div class="runbar"><button class="btn run" type="button" data-act="exec">&#9654; Run</button><button class="btn" type="button" data-act="stop" hidden>Stop</button><button class="btn" type="button" data-act="reset">Reset code</button><span class="status" role="status"></span></div>
+<pre class="out" id="out" hidden tabindex="0" aria-label="Output of your program"></pre>
+<p class="verdict" id="verdict" hidden></p>
+<h3>Try these changes</h3><ol class="tries"><li><p>Delete 10, the first item, instead of 20.</p><p class="see">You should see: <code class="exp">List: 20 30 40   (head = 1, avail = 2)</code></p><button class="btn small" type="button" data-try="0">Load and run this change</button></li><li><p>Reduce <code class="nb">MAX</code> to 3, so that no cell is free for 30.</p><p class="see">You should see: <code class="exp">Overflow: no free cell</code></p><button class="btn small" type="button" data-try="1">Load and run this change</button></li></ol>
+<script type="application/json" id="tries">[{"p": [["After deleting 20", "After deleting 10"], ["deleteItem(20)", "deleteItem(10)"]], "x": "List: 20 30 40   (head = 1, avail = 2)"}, {"p": [["#define MAX 8", "#define MAX 3"]], "x": "Overflow: no free cell"}]</script></section>
+<section><h2>Common mistakes</h2><dl class="mist"><dt>Not returning the deleted cell to the free list</dt><dd>The cell can never be used again, and the arrays appear full although some cells are empty.</dd><dt>Using 0 as the end mark of the list</dt><dd>0 is a valid index of the array. The end is marked by −1, which can never be an index.</dd></dl></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>What does the array <code class="nb">next</code> hold?</summary><p>For each item, the index of the cell that holds the next item of the list.</p></details><details class="qa"><summary>What is the purpose of <code class="nb">avail</code>?</summary><p>It is the index of the first free cell. All the free cells are joined into a list that starts from it.</p></details><details class="qa"><summary>Why is this representation called static?</summary><p>The number of cells is fixed when the program is written.</p></details></section>
+
+<section><h2>Running it on your computer</h2><p>Download the file, or paste the code into a new file named <code>static_list.c</code>. Open a terminal in the same folder and type:</p>
+<pre class="cmd">gcc static_list.c -o static_list
+./static_list</pre><p class="muted">In the Windows Command Prompt, type <code>static_list</code> in the second line instead of <code>./static_list</code>. See <a href="setup.html">Setup</a> to install a compiler.</p></section>
+<p class="muted small">The numbers of sections, tables, figures and algorithms on this page are those of the textbook.</p>
+<nav class="prevnext" aria-label="Previous and next program"><a class="pn" href="c03p08.html"><small>&larr; Program 3.8</small>Triplet Representation of a Sparse Matrix</a><a class="pn next" href="c04p02.html"><small>Program 4.2 &rarr;</small>Creation and Traversal of a Singly Linked List</a></nav>
+</main>
+</div>
+<footer><div class="wrap">Companion website to the textbook <i>Data Structures (Using ‘C’)</i> by Dr. Puneet Kumar.</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
